@@ -14,6 +14,9 @@ const readIfExists = ( path ) =>
 const roots = [ 'docs', '.github' ].map( ( path ) => join( root, path ) );
 if ( existsSync( join( root, 'template-docs' ) ) )
 	roots.push( join( root, 'template-docs' ) );
+// The agent skill exists only in the base repository.
+if ( existsSync( join( root, 'skills' ) ) )
+	roots.push( join( root, 'skills' ) );
 if ( existsSync( join( root, 'template-meta/project' ) ) )
 	roots.push( join( root, 'template-meta/project' ) );
 const files = (
@@ -255,6 +258,9 @@ const wpEnv = JSON.parse(
 const wpEnvTest = JSON.parse(
 	readFileSync( join( root, '.wp-env.test.json' ), 'utf8' )
 );
+const wpEnvMinimum = JSON.parse(
+	readFileSync( join( root, '.wp-env.minimum.json' ), 'utf8' )
+);
 const ciWorkflow = readFileSync(
 	join( root, '.github/workflows/ci.yml' ),
 	'utf8'
@@ -401,12 +407,27 @@ checkVersion(
 );
 
 checkVersion( 'Daily PHP', wpEnv.phpVersion, [] );
+// The complete gate must test the release that readme.txt declares as tested.
 checkVersion(
 	'Integration WordPress',
 	capture( wpEnvTest.core, /#([\d.]+)-branch$/ ),
-	[]
+	[
+		[
+			'readme.txt Tested up to',
+			capture( pluginReadme, /Tested up to:\s*([\d.]+)/ ),
+		],
+	]
 );
 checkVersion( 'Integration PHP', wpEnvTest.phpVersion, [] );
+// The minimum lane must run exactly the declared platform minimums.
+checkVersion(
+	'Minimum integration WordPress',
+	capture( wpEnvMinimum.core, /#([\d.]+)-branch$/ ),
+	[ [ 'Supported WordPress minimum', wordpressMinimum ] ]
+);
+checkVersion( 'Minimum integration PHP', wpEnvMinimum.phpVersion, [
+	[ 'Supported PHP minimum', phpMinimum ],
+] );
 
 const phpMatrix = capture( ciWorkflow, /php:\s*\[([^\]]+)\]/ )
 	?.match( /['"]([^'"]+)['"]/g )

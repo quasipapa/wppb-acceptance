@@ -3,7 +3,7 @@
  * Plugin Name:       WPPB Acceptance
  * Description:       WPPB Acceptance — generated from wp-plugin-base.
  * Version:           0.2.0
- * Requires at least: 6.1
+ * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            quasipapa
  * Copyright:         2026 quasipapa

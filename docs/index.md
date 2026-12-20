@@ -19,8 +19,8 @@ not in this project.
   replacing the example block, quality gate.
 - [Absorb base updates](using-the-base/upgrade.md) — audit and controlled
   upgrades via `template-meta/base-lock.json`.
-- [Use the agent skill](using-the-base/skills.md) — `create`, `audit`,
-  `upgrade` with `quasipapa/wp-plugin-base-skill`.
+- [Use the agent skill](using-the-base/skills.md) — `create`, `audit` and
+  `upgrade` with the skill of the base repository.
 
 ## Development
 
@@ -44,11 +44,21 @@ not in this project.
 
 - [Strategy](testing/strategy.md) — layers and runners.
 - [Automated verification](testing/automated.md) — what runs where.
+- [Coverage](testing/coverage.md) — requirement-to-test mapping and gaps.
+- [Manual acceptance](testing/manual-acceptance.md) — reusable manual cases
+  (MAN-NNN).
 
 ## Requirements
 
 - [Product](requirements/product.md) — functional requirements (FR-NNN).
 - [Quality](requirements/quality.md) — non-functional requirements (NFR-NNN).
+
+## Planning and evidence
+
+- [Ideas](ideas.md) — uncommitted possibilities (IDEA-NNN).
+- [Roadmap](roadmap.md) — desired outcomes (RM-NNN).
+- [Traceability](traceability.md) — from ideas and outcomes to releases.
+- [Audits](audits/index.md) — dated investigations and evidence.
 
 For generic WordPress development knowledge see
 [WordPress/agent-skills](https://github.com/WordPress/agent-skills).
