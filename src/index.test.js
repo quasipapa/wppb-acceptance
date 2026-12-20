@@ -23,4 +23,11 @@ describe( 'example block registration', () => {
 
 		expect( settings.save() ).toBeNull();
 	} );
+
+	it( 'lets editors set text and background colors', () => {
+		expect( metadata.supports.color ).toEqual( {
+			text: true,
+			background: true,
+		} );
+	} );
 } );
