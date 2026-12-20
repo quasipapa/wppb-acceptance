@@ -1,6 +1,6 @@
 {
 	"name": "wppb-acceptance",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "WPPB Acceptance — built on wp-plugin-base.",
 	"private": true,
 	"license": "GPL-2.0-or-later",

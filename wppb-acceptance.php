@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WPPB Acceptance
  * Description:       WPPB Acceptance — generated from wp-plugin-base.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.1
  * Requires PHP:      8.0
  * Author:            quasipapa
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 
 define(
 	'WPPBACCEPTANCE_VERSION',
-	'0.1.0'
+	'0.2.0'
 );
 
 define(
