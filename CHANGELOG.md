@@ -4,6 +4,12 @@ scope: project
 
 # Changelog — WPPB Acceptance
 
+## Unreleased
+
+- wp-plugin-base v0.3.0. The plugin requires WordPress 6.6 and is tested up
+  to 7.2. A WordPress E2E test covers FR-001 and FR-002 in the complete gate
+  and in the new minimum lane.
+
 ## v0.2.0
 
 First release.

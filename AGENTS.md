@@ -12,7 +12,7 @@ scope: project
 WordPress plugin **WPPB Acceptance** (wppb-acceptance), generated from
 [wp-plugin-base](https://github.com/quasipapa/wp-plugin-base) (base version:
 see `template-meta/base-lock.json`). English for code, comments, commits and
-documentation. Target platform: WordPress ≥ 6.1, PHP ≥ 8.0.
+documentation. Target platform: WordPress ≥ 6.6, PHP ≥ 8.0.
 
 ## Binding guidelines (read first)
 
@@ -26,6 +26,9 @@ documentation. Target platform: WordPress ≥ 6.1, PHP ≥ 8.0.
    [docs/using-the-base/](docs/using-the-base/build.md). Documentation about
    the base itself lives in the
    [base repository](https://github.com/quasipapa/wp-plugin-base/tree/main/template-docs).
+
+Agent rules for this plugin belong in this file. For base topics — file
+classes, audit, upgrade — the guides in `docs/using-the-base/` take precedence.
 
 ## Working rules for agents
 
