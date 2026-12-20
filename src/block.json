@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "wppb-acceptance/example",
+	"version": "0.1.0",
+	"title": "WPPB Acceptance Example",
+	"category": "widgets",
+	"description": "Example block generated from wp-plugin-base.",
+	"textdomain": "wppb-acceptance",
+	"attributes": {
+		"message": {
+			"type": "string",
+			"default": "Hello from WPPB Acceptance"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

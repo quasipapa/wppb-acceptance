@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WPPB Acceptance\n"
+"Report-Msgid-Bugs-To: https://github.com/quasipapa/wppb-acceptance/issues\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-03T00:00:00+00:00\n"
+"PO-Revision-Date: 2026-11-03T00:00:00+00:00\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Author of the plugin
+#: wppb-acceptance.php
+msgid "quasipapa"
+msgstr ""
+
+#: src/edit.jsx:9
+msgid "Message"
+msgstr ""
+
+#: src/block.json
+msgctxt "block description"
+msgid "Example block generated from wp-plugin-base."
+msgstr ""
+
+#. Plugin Name of the plugin
+#: wppb-acceptance.php
+msgid "WPPB Acceptance"
+msgstr ""
+
+#. Description of the plugin
+#: wppb-acceptance.php
+msgid "WPPB Acceptance — generated from wp-plugin-base."
+msgstr ""
+
+#: src/block.json
+msgctxt "block title"
+msgid "WPPB Acceptance Example"
+msgstr ""

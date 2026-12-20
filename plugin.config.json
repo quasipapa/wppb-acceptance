@@ -1,0 +1,43 @@
+{
+	"$schema": "./template-meta/plugin.config.schema.json",
+	"name": "WPPB Acceptance",
+	"slug": "wppb-acceptance",
+	"textDomain": "wppb-acceptance",
+	"namespace": "WPPBACCEPTANCE",
+	"prefix": "wppb_acceptance",
+	"author": "quasipapa",
+	"repo": "quasipapa/wppb-acceptance",
+	"license": "GPL-2.0-or-later",
+	"mainFile": "wppb-acceptance.php",
+	"readme": "readme.txt",
+	"blockName": "wppb-acceptance/example",
+	"i18nUseMap": {
+		"src/edit.jsx": "build/index.js",
+		"src/index.js": "build/index.js",
+		"src/view.js": "build/view.js"
+	},
+	"packageFiles": [
+		"wppb-acceptance.php",
+		"readme.txt",
+		"LICENSE",
+		"THIRD_PARTY_NOTICES.md"
+	],
+	"packageDirs": [ "build", "includes", "languages" ],
+	"requiredPackageEntries": [
+		"build/block.json",
+		"build/render.php",
+		"build/index.js",
+		"build/index.asset.php",
+		"build/index.css",
+		"build/view.js",
+		"build/view.asset.php",
+		"build/style-index.css"
+	],
+	"docsRootFiles": [
+		"AGENTS.md",
+		"CHANGELOG.md",
+		"README.md",
+		"SECURITY.md",
+		"THIRD_PARTY_NOTICES.md"
+	]
+}
