@@ -15,6 +15,10 @@ on:
                 unlabeled,
             ]
     workflow_dispatch:
+    # Weekly full run: catches breakage from new WordPress releases and
+    # dependency updates while the plugin has no other changes.
+    schedule:
+        - cron: '17 4 * * 1'
 
 concurrency:
     group: ci-${{ github.workflow }}-${{ github.ref }}
