@@ -13,6 +13,10 @@ scope: project
   are named `WPPB_ACCEPTANCE_VERSION` and `WPPB_ACCEPTANCE_PLUGIN_DIR`
   instead of `WPPBACCEPTANCE_*`, and `readme.txt` no longer has the tag
   `wordpress`.
+- wp-plugin-base v0.4.1. `docs/using-the-base/known-alerts.md` lists the
+  Dependabot alerts that the base cannot fix. An override removes `minimatch`
+  9 from the development tools. `AGENTS.md` points to the single-source rule
+  of the documentation policy.
 
 ## v0.2.0
 
