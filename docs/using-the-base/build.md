@@ -15,11 +15,11 @@ The recommended way is the `create` command of the
 [agent skill](skills.md). It checks everything first, then fetches the newest
 release, initializes it, installs the npm and Composer packages, formats,
 generates the translations,
-commits, and publishes the plugin as a private GitHub repository. Inside the
-installed skill:
+commits, and publishes the plugin as a private GitHub repository. Run it from
+the directory that should contain the plugin, outside other Git repositories:
 
 ```text
-node scripts/create.mjs --name "My Plugin" --slug my-plugin --dry-run
+node <skill directory>/scripts/create.mjs --name "My Plugin" --slug my-plugin --dry-run
 ```
 
 `--dry-run` stops before the repository is created. The result is the same as
@@ -52,10 +52,12 @@ writes `template-meta/base-lock.json`. Start the development site with
 `npm run env:start`.
 
 The slug consists of lowercase words joined by dashes and starts with a letter.
-The script stops before any change if a value is invalid. Text domain, PHP
-prefix and constant prefix follow from the slug; set them with `--text-domain`,
-`--prefix` and `--namespace` if you need others. A prefix needs at least three
-characters.
+The script stops before any change if a value is invalid. Text domain and PHP
+prefix follow from the slug (`my_plugin`), the constant prefix is the PHP
+prefix in upper case (`MY_PLUGIN`); set them with `--text-domain`, `--prefix`
+and `--namespace` if you need others. A prefix needs at least three
+characters. Keep both prefixes equal apart from case: Plugin Check detects one
+prefix and reports names with the other as unprefixed.
 
 The values live in `plugin.config.json`; all scripts and workflows read them
 from there — never hardcode the slug in your own code.
