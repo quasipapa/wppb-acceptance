@@ -17,7 +17,7 @@ class Test_Example extends \PHPUnit\Framework\TestCase {
 	 * @return void
 	 */
 	public function test_version_constant_is_defined(): void {
-		$this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+/', WPPBACCEPTANCE_VERSION );
+		$this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+/', WPPB_ACCEPTANCE_VERSION );
 	}
 
 	/**

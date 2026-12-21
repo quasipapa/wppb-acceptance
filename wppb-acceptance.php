@@ -19,12 +19,12 @@
 defined( 'ABSPATH' ) || exit;
 
 define(
-	'WPPBACCEPTANCE_VERSION',
+	'WPPB_ACCEPTANCE_VERSION',
 	'0.2.0'
 );
 
 define(
-	'WPPBACCEPTANCE_PLUGIN_DIR',
+	'WPPB_ACCEPTANCE_PLUGIN_DIR',
 	plugin_dir_path( __FILE__ )
 );
 
@@ -40,7 +40,7 @@ function wppb_acceptance_register_block(): void {
 		dirname( plugin_basename( __FILE__ ) ) . '/languages'
 	);
 
-	$block_type     = register_block_type( WPPBACCEPTANCE_PLUGIN_DIR . 'build' );
+	$block_type     = register_block_type( WPPB_ACCEPTANCE_PLUGIN_DIR . 'build' );
 	$script_handles = array_merge(
 		$block_type && isset( $block_type->editor_script_handles ) ? $block_type->editor_script_handles : array(),
 		$block_type && isset( $block_type->view_script_handles ) ? $block_type->view_script_handles : array()
@@ -50,7 +50,7 @@ function wppb_acceptance_register_block(): void {
 		wp_set_script_translations(
 			$script_handle,
 			'wppb-acceptance',
-			WPPBACCEPTANCE_PLUGIN_DIR . 'languages'
+			WPPB_ACCEPTANCE_PLUGIN_DIR . 'languages'
 		);
 	}
 }

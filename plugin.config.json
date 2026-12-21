@@ -3,7 +3,7 @@
 	"name": "WPPB Acceptance",
 	"slug": "wppb-acceptance",
 	"textDomain": "wppb-acceptance",
-	"namespace": "WPPBACCEPTANCE",
+	"namespace": "WPPB_ACCEPTANCE",
 	"prefix": "wppb_acceptance",
 	"author": "quasipapa",
 	"repo": "quasipapa/wppb-acceptance",
