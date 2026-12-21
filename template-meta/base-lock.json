@@ -1,6 +1,6 @@
 {
 	"baseRepo": "quasipapa/wp-plugin-base",
-	"baseVersion": "v0.4.0",
+	"baseVersion": "v0.4.1",
 	"managedFiles": {
 		".editorconfig": "aa614cfff688407eddbdb5ee14f5fd8b37e7a25f0b5b5f9891f78abbfd84e920",
 		".gitattributes": "eca1d9f6c876965e2aae8c81fafcebd59f3c91991afa8e3fe5835b1977976a67",
@@ -8,7 +8,7 @@
 		".github/ISSUE_TEMPLATE/config.yml": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb",
 		".github/ISSUE_TEMPLATE/work-item.yml": "3e42a30f114e1ddab75f83a2f68abf78bc3cb272a1c5be7c497d3aa182456a29",
 		".github/dependabot.yml": "bfda36b67ef9ad49c87fbab8b8ad3cf5b4576c6bafe34cf1db63e250a359ac3a",
-		".github/pull_request_template.md": "6580aa201d681237ef27092a680c9dc937338d2ef41cb2930283f1b5de0e3e21",
+		".github/pull_request_template.md": "0be24b7a5236268b3125c9224c6383cf05024feefb8954bcc3903070457aa92c",
 		".github/workflows/ci.yml": "0e788515d5447ac8dc7f208379599b733b9d6d81f7434ba1453ef838977c947e",
 		".github/workflows/release.yml": "a742eb1eacbbb1f8b15ebf1929d9868392995e3d856db33218215b0fad54f642",
 		".gitignore": "99f3ef7110d759ab24f4cfd1d44c03cb9fc840aea335674953fd1c27af4e7bdf",
@@ -20,16 +20,17 @@
 		"docs/development/setup.md": "d178cb01bd0ddbbcfde45ec1a665d6eedea6d7ae66d6671f0591b6574dd18c28",
 		"docs/development/versions.md": "e39a4156c3b3dbb4222207fe00e09bbebaf3b33298038581b21e947ee0f6beaf",
 		"docs/development/workflow.md": "5027a856df49cd3fb60e0b5319df1bcac0ded71735853333c93aa1d552800a50",
-		"docs/documentation-policy.md": "bae1d2a5603d6c994ee8f3e25d109d5b76eaf57fcdd5bebf1139f16ca7d637e2",
+		"docs/documentation-policy.md": "40e0342e79f5fd508a21c190a16c844942e54a5d72617ea81a1df540f851085b",
 		"docs/operations/ci.md": "c4aee15be54c21f40096e806a347c876ab3395162dcce57be637161d0ca0228f",
-		"docs/operations/maintenance.md": "f95fe35c348878e0f0e31ec4f2d9342d4e98f3bee74ea35438b2183df6b61eb9",
+		"docs/operations/maintenance.md": "8a7676b0530846e7c2e1fbef6b386f3aa4966e3b63b6b49a45c5fdd5ab9a7a83",
 		"docs/operations/releases.md": "be1585cb05e68ffe3a646a6503b7e98b6aff66530a161decd0ea4f794b3fd1c4",
 		"docs/testing/strategy.md": "18ed7b2d3c41a7d0df72a80b42a8697fb7a942239281a77792eb3208891c17af",
 		"docs/using-the-base/build.md": "f7369be940b7d86667d7efa6b91b43ea01cf167178d2b76aa2e094436b574dad",
+		"docs/using-the-base/known-alerts.md": "696ee18e489175c0c6d251fe09471a938587f59b0ca1d82ad87cfd67cc48f455",
 		"docs/using-the-base/skills.md": "695ba569fb8769d936cf2bd9030f17e9b89a4ab529170d65c525484cdf112d96",
 		"docs/using-the-base/upgrade.md": "4465fc626e44963b2ff3400986ee5d9c0a9d53be99642f89a1976e7af8d3be9d",
 		"eslint.config.cjs": "4836ab3d111b348121f73c9a767d38ef00c8659464a3b2e9bbace3520ec05aa3",
-		"phpcs.xml.dist": "a0e2293c6d7ad51100f34f99e89ab7b15fcb2af3f4be7fb38a7b2fb9012ce328",
+		"phpcs.xml.dist": "9c95bd1ab408701a0d83f62f87cdf6bc3f43c90c2552bda66884b12f054a0357",
 		"phpunit.xml.dist": "ee66b004b2fdf7d0bd91f721acbc6d6f88e1da08906e86c3669212166d95892d",
 		"playwright.config.js": "3e5d5e12d2c2688a62e981ce976c5c2de0276d91a5966cf81ae4ce255a4e2410",
 		"scripts/base-audit.mjs": "efdcaa500df72e9e7dd81bd0993d79a4c05e436053986056978bfa1d827e30bf",
@@ -59,7 +60,7 @@
 		"scripts/upgrade-plan.test.mjs": "48659d58e683ad2d7e05e91d71c724e2762c6dce789daeb7ca6db92d7c652e38",
 		"scripts/wp-env.sh": "ed8670d78ef2d35eb2c8635ec81232892f05144d64e4fee977a5752f5bcfcb70",
 		"template-meta/base-lock.schema.json": "ce42101405964cf29ef8b210a68ff887cc2c0e3c4efa6e57a8af0b44a45b05c9",
-		"template-meta/file-classes.json": "0bc5e416c089b980da36ba2875a4dd31816d8afaaceccc9117ae1ade3f62befd",
+		"template-meta/file-classes.json": "7cd3270ff08686b92da472ad6a715aea760a1ef5ce85e85033d6d2e17933202d",
 		"template-meta/plugin.config.schema.json": "5f850cce6727ead34fb10dd1f1972f5f468f2720ffa89015f198ce702d0de2a9",
 		"tests/vitest/setup.browser.js": "b6fd20bce6128b62f4b6cfdb1d62dad26002af6e23a59c38b33d240becdab4fa",
 		"tests/vitest/setup.js": "d3592052b5edbdc46d6b415645ecea09044c9c19340141eae718fc862e3ad567",
@@ -131,6 +132,9 @@
 			"vitest": "5.1.2"
 		},
 		"overrides": {
+			"@wordpress/env": {
+				"rimraf": "6.1.6"
+			},
 			"@wordpress/scripts": {
 				"markdownlint-cli": "$markdownlint-cli"
 			},

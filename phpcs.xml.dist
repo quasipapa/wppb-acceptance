@@ -31,7 +31,7 @@
         <properties>
             <property name="prefixes" type="array">
                 <element value="wppb_acceptance"/>
-                <element value="WPPBACCEPTANCE"/>
+                <element value="WPPB_ACCEPTANCE"/>
             </property>
         </properties>
     </rule>
