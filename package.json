@@ -46,7 +46,8 @@
 		"test:accessibility": "npm run build && playwright test tests/accessibility",
 		"env:minimum:start": "sh scripts/wp-env.sh start --config=.wp-env.minimum.json",
 		"env:minimum:stop": "sh scripts/wp-env.sh stop --config=.wp-env.minimum.json",
-		"test:minimum": "sh scripts/minimum-tests.sh"
+		"test:minimum": "sh scripts/minimum-tests.sh",
+		"changelog:readme": "node scripts/readme-changelog.mjs"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.1",
