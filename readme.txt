@@ -19,3 +19,14 @@ wp-plugin-base template.
 
 1. Upload the plugin ZIP via Plugins → Add New → Upload Plugin.
 2. Activate WPPB Acceptance.
+
+== Changelog ==
+
+= 0.2.0 =
+
+* First release.
+* The block supports text and background colors (FR-002).
+* CI runs every Monday, also without changes.
+* The PHP unit test no longer repeats the version number.
+* Initial version, generated from
+  [wp-plugin-base](https://github.com/quasipapa/wp-plugin-base).

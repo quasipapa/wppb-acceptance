@@ -17,11 +17,13 @@ scope: project
   Dependabot alerts that the base cannot fix. An override removes `minimatch`
   9 from the development tools. `AGENTS.md` points to the single-source rule
   of the documentation policy.
+- wp-plugin-base v0.5.0. `CHANGELOG.md` is the only changelog: it ships in
+  the ZIP, and `readme.txt` shows the current release from it. The
+  installation commands use `npm ci`.
 
-## v0.2.0
+## 0.2.0
 
-First release.
-
+- First release.
 - The block supports text and background colors (FR-002).
 - CI runs every Monday, also without changes.
 - The PHP unit test no longer repeats the version number.
