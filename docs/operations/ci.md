@@ -17,6 +17,46 @@ In the wp-plugin-base repository it turns the template into its example plugin
 before the checks; in a plugin it does nothing, because the plugin is already
 initialized. Everything else runs directly on the project tree.
 
+## Overview
+
+The arrows show which job waits for which, and how CI and the
+[release workflow](releases.md#publish) follow each other:
+
+```mermaid
+flowchart TB
+    push["Pull request, push to main<br>or manual dispatch"]
+    subgraph ci ["CI (ci.yml)"]
+        classify["Classify changes"]
+        docs["Documentation"]
+        metadata["Metadata delivery checks"]
+        full["Build, PHP, JavaScript<br>and WordPress jobs"]
+        artifact["Upload CI plugin artifact"]
+        gate["CI gate"]
+    end
+    subgraph publication ["Release (release.yml)"]
+        verify["Gates, version and<br>package checks"]
+        release["GitHub release<br>with ZIP and checksum"]
+    end
+    push --> classify
+    push --> docs
+    classify -->|metadata| metadata
+    classify -->|full| full
+    full --> artifact
+    docs --> artifact
+    classify --> gate
+    docs --> gate
+    metadata --> gate
+    full --> gate
+    artifact --> gate
+    gate -->|"merge, acceptance,<br>v* tag"| verify
+    dispatch["Dry run<br>(manual dispatch)"] --> verify
+    verify -->|tag only| release
+```
+
+The build, PHP, JavaScript and WordPress jobs run in parallel. The release
+workflow does not reuse the artifact of CI: it runs the complete gate and the
+minimum lane again on the tagged commit and builds its own ZIP.
+
 ## Change classes and jobs
 
 The job **Classify changes** (`scripts/classify-changes.mjs`) compares the
@@ -47,9 +87,10 @@ the product. It runs `npm run check:docs` and `npm run test:ci`:
 - `check:docs` checks the Markdown rules, local links and their anchors,
   explicit anchors and stable IDs, the scope markers, ADR numbering and index,
   the references of the traceability and coverage documents, the
-  [version matrix](../development/versions.md) against the configuration and
-  the changelog in `readme.txt` against `CHANGELOG.md`. It ignores fenced
-  examples and does not request external URLs.
+  [version matrix](../development/versions.md) against the configuration, the
+  changelog in `readme.txt` against `CHANGELOG.md` and the
+  [links to releases](releases.md#links-to-releases) in `README.md`. It ignores
+  fenced examples and does not request external URLs.
 - `test:ci` runs the Node.js tests in `scripts/*.test.mjs`: change classes, the
   final gate, Markdown parsing, delivery checks, the readme changelog and the
   upgrade machinery, with temporary local fixtures. A plugin adds its own tests
@@ -102,6 +143,48 @@ do pushes and edits of the pull request, including a change of its base branch,
 so a retargeted pull request is never judged by the classification of another
 diff. `gh workflow run ci.yml --ref <branch>` runs the full suite on the head of
 a branch. No commit message skips CI.
+
+## Workflows of the plugin
+
+`ci.yml` and `release.yml` are managed files. To add a trigger or a job, create
+a workflow file of your own in `.github/workflows/`, under any other name. The
+audit and the upgrade ignore it, while a change to `ci.yml` stays a local change
+and can become a conflict; see
+[statuses](../using-the-base/upgrade.md#statuses).
+
+**Another trigger** starts `ci.yml` by manual dispatch, which always runs the
+full suite. This example runs it every Monday, to notice breakage from new
+WordPress releases while the plugin itself does not change:
+
+```yaml
+name: Weekly CI
+
+on:
+    schedule:
+        - cron: '17 4 * * 1'
+
+permissions:
+    actions: write
+
+jobs:
+    dispatch:
+        name: Start CI
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Dispatch ci.yml
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+```
+
+The result is in the **CI** run, not in the run of this workflow. In a public
+repository, GitHub disables schedules after 60 days without activity.
+
+**Another job** runs in its own workflow with its own triggers. It is not part of
+**CI gate**. To let it block merges, add its job name to
+`required_status_checks` in the [ruleset](#protecting-main), and start the
+workflow on every pull request without path filters: GitHub keeps a required
+check pending if its workflow does not run.
 
 ## Protecting main
 

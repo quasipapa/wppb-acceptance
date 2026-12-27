@@ -20,6 +20,9 @@ scope: project
 - wp-plugin-base v0.5.0. `CHANGELOG.md` is the only changelog: it ships in
   the ZIP, and `readme.txt` shows the current release from it. The
   installation commands use `npm ci`.
+- wp-plugin-base v0.6.0. `AGENTS.md` and `docs/index.md` keep only the
+  plugin's own content and link to the managed agent rules and reading guide.
+  The linter checks the escaping of the block's message.
 
 ## 0.2.0
 
