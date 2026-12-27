@@ -120,7 +120,8 @@ a listed version changes; `check:docs` fails otherwise.
 wp-plugin-base maintains the toolchain versions, including its own entries in
 `package.json`. If you update one of these yourself, for example by merging a
 Dependabot pull request, your version stays. The next base upgrade that changes
-the same entry reports a conflict, unless both versions are equal.
+the same entry reports a conflict, unless both versions are equal. The same holds
+for the actions in `ci.yml` and `release.yml`, where the whole file is compared.
 `composer.json` belongs to the plugin; the base does not update it.
 
 ### Overrides
@@ -168,8 +169,9 @@ The plugin follows semantic versioning. A patch release fixes bugs or security
 problems compatibly. A minor release may add compatible features. A major
 release may change the supported platforms or behavior and needs migration
 notes. Every release has a section in [`CHANGELOG.md`](releases.md#changelog)
-for the changes that users notice, and its acceptance record names the manual
-checks that were repeated.
+for the changes that users notice, and its
+[release record](releases.md#release-record) names the manual checks that were
+repeated.
 
 The [release procedure](releases.md) owns the steps, the ZIP checks and the tag
 that approves a release.
